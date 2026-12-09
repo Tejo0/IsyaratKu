@@ -1,0 +1,573 @@
+#:kivy 2.3.0
+
+#---------------------------------------------------
+# Palet Warna & Font
+#---------------------------------------------------
+#:set color_bg (20/255, 23/255, 26/255, 1)
+#:set color_surface (30/255, 33/255, 36/255, 1)
+#:set color_title (240/255, 243/255, 244/255, 1)
+#:set color_light_text (222/255, 225/255, 227/255, 1)
+#:set color_primary_button (140/255, 140/255, 140/255, 1)
+#:set color_secondary_button (80/255, 227/255, 194/255, 1)
+#:set color_warning (255/255, 204/255, 0/255, 1)
+
+#---------------------------------------------------
+# Custom Widgets
+#---------------------------------------------------
+
+<ScreenHeader@FloatLayout>:
+    size_hint: 1, None
+    height: '100dp'
+    pos_hint: {'top': 1}
+
+    # --- Logo (Top Left) ---
+    Image:
+        source: app.resource_path('assets/images/logo.png')
+        size_hint: None, None
+        size: '100dp', '100dp' # Adjusted size for visibility
+        pos_hint: {'x': 0.02, 'center_y': 0.15}
+        allow_stretch: True
+        keep_ratio: True
+
+    # --- Credits (Top Right) ---
+    Label:
+        text: "Created by\nHenley Raharjo"
+        font_name: app.resource_path('assets/fonts/poppins.regular.ttf')
+        font_size: '14sp'
+        color: (1, 1, 1, 0.6)
+        size_hint: None, None
+        size: self.texture_size
+        halign: 'right'
+        valign: 'middle'
+        pos_hint: {'right': 0.98, 'center_y': 0.5}
+
+<TitleLabel@Label>:
+    font_name: app.resource_path('assets/fonts/poppins.bold.ttf')
+    font_size: '80sp'
+    color: color_title
+    size_hint_y: None
+    height: self.texture_size[1]
+
+<InfoLabel@Label>:
+    font_name: app.resource_path('assets/fonts/poppins.regular.ttf')
+    font_size: '24sp'
+    color: color_light_text
+
+<WarningLabel@Label>:
+    font_name: app.resource_path('assets/fonts/poppins.regular.ttf')
+    font_size: '18sp'
+    color: color_warning
+    size_hint_y: None
+    height: self.texture_size[1]
+    halign: 'center'
+
+<StyledButton>:
+    font_name: app.resource_path('assets/fonts/poppins.bold.ttf')
+    font_size: '20sp'
+    background_color: 0, 0, 0, 0
+    background_normal: ''
+    color: color_bg
+    size_hint_y: None
+    height: '60dp'
+    canvas.before:
+        Color:
+            rgba: self.background_color if self.state == 'down' else color_primary_button
+        RoundedRectangle:
+            size: self.size
+            pos: self.pos
+            radius: [30]
+
+<AlphabetButton@Button>:
+    font_name: app.resource_path('assets/fonts/poppins.bold.ttf')
+    font_size: '36sp'
+    background_color: 0, 0, 0, 0
+    background_normal: ''
+    color: color_light_text
+    size_hint: None, None
+    size: ('100dp', '100dp')
+    canvas.before:
+        Color:
+            rgba: color_surface
+        RoundedRectangle:
+            size: self.size
+            pos: self.pos
+            radius: [20]
+        Color:
+            rgba: color_primary_button
+        Line:
+            rounded_rectangle: (self.x + 1, self.y + 1, self.width - 2, self.height - 2, 20)
+            width: 1.5
+
+#---------------------------------------------------
+# Screens
+#---------------------------------------------------
+
+<MenuScreen>:
+    canvas.before:
+        Rectangle:
+            source: app.resource_path('assets/images/background.png')
+            pos: self.pos
+            size: self.size
+
+    # Header Added
+    ScreenHeader:
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: [50, 50, 50, 50]
+        spacing: '20dp'
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: None
+            height: self.minimum_height
+            padding: [0, '200dp', 0, 0]
+            TitleLabel:
+                text: "IsyaratKu"
+                halign: 'center'
+            Label:
+                text: "Belajar Bahasa Isyarat Indonesia (BISINDO)"
+                font_name: app.resource_path('assets/fonts/poppins.regular.ttf')
+                color: color_light_text
+                font_size: '32sp'
+                size_hint_y: None
+                height: self.texture_size[1]
+                halign: 'center'
+        Widget:
+            size_hint_y: 0.5
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint: None, None
+            width: '350dp'
+            height: self.minimum_height
+            pos_hint: {'center_x': 0.5}
+            spacing: '20dp'
+            StyledButton:
+                text: "Mulai"
+                on_press: root.manager.current = 'how_to_play'
+            StyledButton:
+                text: "Keluar"
+                on_press: app.stop()
+        Widget:
+            size_hint_y: 0.5
+
+<HowToPlayScreen>:
+    canvas.before:
+        Rectangle:
+            source: app.resource_path('assets/images/background.png')
+            pos: self.pos
+            size: self.size
+
+    # Header Added
+    ScreenHeader:
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: [50, 50, 50, 50]
+        spacing: '20dp'
+        TitleLabel:
+            text: "Cara Bermain"
+            halign: 'center'
+            size_hint_y: None
+            height: self.texture_size[1]
+            padding: [0, '50dp']
+        Image:
+            source: app.resource_path('assets/images/how_to_play.png')
+            allow_stretch: True
+            keep_ratio: True
+            size_hint_y: 0.6
+        Label:
+            text: "Arahkan tangan di sekitar dada/shoulder line seperti gambar di atas"
+            font_name: app.resource_path('assets/fonts/poppins.regular.ttf')
+            color: color_light_text
+            font_size: '32sp'
+            size_hint_y: None
+            height: self.texture_size[1]
+            halign: 'center'
+            valign: 'top'
+            text_size: self.width * 0.9, None
+        Widget:
+            size_hint_y: 0.1
+        StyledButton:
+            text: "Saya Mengerti"
+            size_hint: None, None
+            width: '350dp'
+            height: '60dp'
+            pos_hint: {'center_x': 0.5}
+            on_press: root.manager.current = 'play'
+        Widget:
+            size_hint_y: 0.1
+
+<PlayScreen>:
+    canvas.before:
+        Rectangle:
+            source: app.resource_path('assets/images/background.png')
+            pos: self.pos
+            size: self.size
+
+    # Header Added
+    ScreenHeader:
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: [50, '150dp', 50, 50]
+        spacing: '20dp'
+        TitleLabel:
+            text: "IsyaratKu"
+            halign: 'center'
+            size_hint_y: None
+            height: self.texture_size[1]
+        Widget:
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint: None, None
+            width: '350dp'
+            height: self.minimum_height
+            pos_hint: {'center_x': 0.5}
+            spacing: '15dp'
+            StyledButton:
+                text: "Kamus A-Z"
+                on_press: root.manager.current = 'dictionary'
+            StyledButton:
+                text: "Kuis Eja Kata"
+                on_press: root.manager.current = 'category'
+            StyledButton:
+                text: "Kuis Pilihan Ganda"
+                on_press: root.manager.current = 'multiple_choice'
+            StyledButton:
+                text: "Kembali"
+                canvas.before:
+                    Color:
+                        rgba: (0.3, 0.3, 0.3, 1)
+                on_press: root.manager.current = 'menu'
+        Widget:
+            size_hint_y: 0.5
+
+<CategoryScreen>:
+    canvas.before:
+        Rectangle:
+            source: app.resource_path('assets/images/background.png')
+            pos: self.pos
+            size: self.size
+
+    # Header Added
+    ScreenHeader:
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: '50dp'
+        spacing: '20dp'
+        pos_hint: {'center_x': 0.5, 'center_y': 0.5}
+        size_hint: None, None
+        width: '350dp'
+        height: self.minimum_height
+        TitleLabel:
+            text: "Pilih Kategori"
+            padding_y: '20dp'
+        StyledButton:
+            text: "Hewan"
+            on_press:
+                root.manager.get_screen('quiz').set_category('Hewan')
+                root.manager.current = 'quiz'
+        StyledButton:
+            text: "Buah"
+            on_press:
+                root.manager.get_screen('quiz').set_category('Buah')
+                root.manager.current = 'quiz'
+        StyledButton:
+            text: "Pekerjaan"
+            on_press:
+                root.manager.get_screen('quiz').set_category('Pekerjaan')
+                root.manager.current = 'quiz'
+        Widget:
+            size_hint_y: 0.2
+        StyledButton:
+            text: "Kembali"
+            canvas.before:
+                Color:
+                    rgba: (0.3, 0.3, 0.3, 1)
+            on_press: root.manager.current = 'play'
+
+<DictionaryScreen>:
+    dictionary_grid: dictionary_grid_id
+    canvas.before:
+        Rectangle:
+            source: app.resource_path('assets/images/background.png')
+            pos: self.pos
+            size: self.size
+
+    # Header Added
+    ScreenHeader:
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: ('50dp', '30dp')
+        spacing: '30dp'
+        TitleLabel:
+            text: "Alfabet"
+        ScrollView:
+            do_scroll_x: False
+            GridLayout:
+                id: dictionary_grid_id
+                cols: 6
+                spacing: '20dp'
+                size_hint_y: None
+                height: self.minimum_height
+                padding: ('10dp', '10dp')
+        BoxLayout:
+            size_hint_y: None
+            height: '70dp'
+            pos_hint: {'center_x': 0.5}
+            StyledButton:
+                text: "Kembali"
+                size_hint_x: None
+                width: '300dp'
+                on_press: root.manager.current = 'play'
+
+<LearnScreen>:
+    kivy_image: kivy_image_id
+    hint_box: hint_box_id
+    feedback_label: feedback_label_id
+    target_label: target_label_id
+    low_light_warning_label: low_light_warning_label_id
+    canvas.before:
+        Rectangle:
+            source: app.resource_path('assets/images/background.png')
+            pos: self.pos
+            size: self.size
+    BoxLayout:
+        orientation: 'vertical'
+        padding: '20dp'
+        spacing: '15dp'
+        BoxLayout:
+            size_hint_y: None
+            height: self.minimum_height
+            TitleLabel:
+                id: target_label_id
+                text: "Latih: A"
+                font_size: '36sp'
+            Widget:
+                size_hint_x: 1.0
+            StyledButton:
+                text: 'Kembali'
+                size_hint: None, None
+                size: ('250dp', '60dp')
+                on_press: root.manager.current = 'dictionary'
+        BoxLayout:
+            spacing: '20dp'
+            BoxLayout:
+                id: hint_box_id
+                size_hint_x: 0.4
+            Image:
+                id: kivy_image_id
+                size_hint_x: 0.6
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: 0.2
+            spacing: '15dp'
+            StyledButton:
+                text: "< Sebelumnya"
+                on_press: root.go_prev()
+            BoxLayout:
+                orientation: 'vertical'
+                spacing: '5dp'
+                InfoLabel:
+                    id: feedback_label_id
+                    text: 'Arahkan tangan ke kamera...'
+                    font_size: '24sp'
+                    halign: 'center'
+                    valign: 'middle'
+                WarningLabel:
+                    id: low_light_warning_label_id
+                    text: ''
+            StyledButton:
+                text: "Selanjutnya >"
+                on_press: root.go_next()
+
+<QuizScreen>:
+    kivy_image: kivy_image_id
+    word_box: word_box_id
+    feedback_label: feedback_label_id
+    hint_image: hint_image_id
+    low_light_warning_label: low_light_warning_label_id
+    canvas.before:
+        Rectangle:
+            source: app.resource_path('assets/images/background.png')
+            pos: self.pos
+            size: self.size
+    BoxLayout:
+        orientation: 'vertical'
+        padding: '20dp'
+        spacing: '15dp'
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: 0.65
+            spacing: '20dp'
+            Image:
+                id: hint_image_id
+                source: ''
+                allow_stretch: True
+                keep_ratio: True
+                size_hint_x: 0.4
+            Image:
+                id: kivy_image_id
+                allow_stretch: True
+                size_hint_x: 0.6
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: 0.35
+            spacing: '10dp'
+            TitleLabel:
+                text: "Kuis Eja Kata"
+                font_size: '32sp'
+                size_hint_y: None
+                height: self.texture_size[1]
+                halign: 'center'
+            InfoLabel:
+                id: feedback_label_id
+                text: ""
+                size_hint_y: 0.2
+                halign: 'center'
+            WarningLabel:
+                id: low_light_warning_label_id
+                text: ""
+                size_hint_y: 0.1
+            BoxLayout:
+                id: word_box_id
+                orientation: 'horizontal'
+                size_hint_y: 0.4
+                size_hint_x: None
+                width: self.minimum_width
+                pos_hint: {'center_x': 0.5}
+                spacing: '20dp'
+                padding: ('40dp', 0)
+            StyledButton:
+                text: 'Kembali'
+                size_hint: (None, None)
+                size: ('250dp', '60dp')
+                pos_hint: {'center_x': 0.5}
+                on_press: root.manager.current = 'category'
+
+<MultipleChoiceQuizScreen>:
+    kivy_image: kivy_image_id
+    question_label: question_label_id
+    option_a_label: option_a_label_id
+    option_b_label: option_b_label_id
+    option_c_label: option_c_label_id
+    option_d_label: option_d_label_id
+    feedback_label: feedback_label_id
+    score_label: score_label_id
+    low_light_warning_label: low_light_warning_label_id
+
+    canvas.before:
+        Rectangle:
+            source: app.resource_path('assets/images/background.png')
+            pos: self.pos
+            size: self.size
+
+    BoxLayout:
+        orientation: 'vertical'
+        padding: '20dp'
+        spacing: '10dp'
+
+        # Top Section: Question & Score
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: 0.15
+            Label:
+                id: score_label_id
+                text: "Skor: 0"
+                font_name: app.resource_path('assets/fonts/poppins.bold.ttf')
+                font_size: '40sp'
+                size_hint_x: 0.3
+                halign: 'left'
+            Label:
+                id: question_label_id
+                text: "Pertanyaan disini..."
+                font_name: app.resource_path('assets/fonts/poppins.regular.ttf')
+                font_size: '40sp'
+                text_size: self.width, None
+                halign: 'center'
+                valign: 'middle'
+                size_hint_x: 0.7
+
+        # Middle Section: Camera and Options
+        BoxLayout:
+            orientation: 'horizontal'
+            size_hint_y: 0.65
+            spacing: '10dp'
+
+            # Left: Options List
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_x: 0.5
+                spacing: '10dp'
+                canvas.before:
+                    Color:
+                        rgba: (0, 0, 0, 0.3)
+                    RoundedRectangle:
+                        pos: self.pos
+                        size: self.size
+                        radius: [10]
+                padding: '10dp'
+
+                Label:
+                    id: option_a_label_id
+                    text: "A. Pilihan 1"
+                    font_name: app.resource_path('assets/fonts/poppins.regular.ttf')
+                    font_size: '40sp'
+                    text_size: self.width, None
+                    halign: 'left'
+                Label:
+                    id: option_b_label_id
+                    text: "B. Pilihan 2"
+                    font_name: app.resource_path('assets/fonts/poppins.regular.ttf')
+                    font_size: '40sp'
+                    text_size: self.width, None
+                    halign: 'left'
+                Label:
+                    id: option_c_label_id
+                    text: "C. Pilihan 3"
+                    font_name: app.resource_path('assets/fonts/poppins.regular.ttf')
+                    font_size: '40sp'
+                    text_size: self.width, None
+                    halign: 'left'
+                Label:
+                    id: option_d_label_id
+                    text: "D. Pilihan 4"
+                    font_name: app.resource_path('assets/fonts/poppins.regular.ttf')
+                    font_size: '40sp'
+                    text_size: self.width, None
+                    halign: 'left'
+
+            # Right: Camera
+            BoxLayout:
+                orientation: 'vertical'
+                size_hint_x: 0.5
+                Image:
+                    id: kivy_image_id
+                    allow_stretch: True
+                    keep_ratio: True
+                WarningLabel:
+                    id: low_light_warning_label_id
+                    text: ""
+                    size_hint_y: None
+                    height: '20dp'
+
+        # Bottom Section: Feedback & Back Button
+        BoxLayout:
+            orientation: 'vertical'
+            size_hint_y: 0.2
+            spacing: '10dp'
+
+            InfoLabel:
+                id: feedback_label_id
+                text: "Jawab dengan isyarat A, B, C, atau D"
+                font_size: '22sp'
+                halign: 'center'
+
+            StyledButton:
+                text: 'Kembali'
+                size_hint: (None, None)
+                size: ('250dp', '50dp')
+                pos_hint: {'center_x': 0.5}
+                on_press: root.manager.current = 'play'

@@ -1,0 +1,12 @@
+venv/
+.venv/
+.idea/
+.vscode/
+build/
+dist/
+Logs/
+__pycache__/
+*.exe
+*.rar
+*.spec
+MP_Data/
