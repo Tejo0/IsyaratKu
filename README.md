@@ -2,7 +2,7 @@
 
 An educational desktop game for learning the **Indonesian Sign Language (BISINDO)** alphabet. Show a letter to your webcam and the game recognizes it in real time. The interface is in Indonesian.
 
-Undergraduate thesis project: *"Game Edukasi Mengeja Alfabet Bahasa Isyarat Indonesia (BISINDO) Menggunakan Hand Gesture Recognition"*, Information Systems (Game Technology), Universitas Katolik Soegijapranata, Semarang, 2026. Built with AI assistance.
+Undergraduate thesis project: *"Game Edukasi Mengeja Alfabet Bahasa Isyarat Indonesia (BISINDO) Menggunakan Hand Gesture Recognition"*, Information Systems (Game Technology), Universitas Katolik Soegijapranata, Semarang, 2026. **Built with AI assistance**.
 
 <img width="856" height="461" alt="image" src="https://github.com/user-attachments/assets/f1f4eea3-f67b-483c-af14-6999ec44c0f0" />
 <img width="856" height="458" alt="image" src="https://github.com/user-attachments/assets/f3e3f3af-7d3f-4060-ab47-2484e2e4226f" />
