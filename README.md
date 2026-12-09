@@ -52,7 +52,7 @@ Sign references were taken from BISINDO videos. Training used early stopping (pa
 Requires a webcam and **Python 3.11** (tested on Windows).
 
 ```bash
-git clone https://github.com/YOUR-USERNAME/IsyaratKu.git
+git clone https://github.com/Tejo0/IsyaratKu.git
 cd IsyaratKu
 python -m venv venv
 .\venv\Scripts\Activate.ps1      # Windows PowerShell (macOS/Linux: source venv/bin/activate)
